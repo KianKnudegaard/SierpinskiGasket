@@ -1,0 +1,34 @@
+# Build directories
+build/
+out/
+cmake-build-*/
+
+# CMake cache files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+
+# vcpkg build artifacts
+vcpkg_installed/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+.idea/
+
+# Compiled binaries
+*.exe
+*.out
+*.app
+
+# Object files
+*.o
+*.obj
+
+# OS files
+.DS_Store
+Thumbs.db

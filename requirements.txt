@@ -1,0 +1,115 @@
+===============================================================
+  Sierpinski Gasket - Software Requirements & Run Instructions
+===============================================================
+
+PROJECT TITLE : Sierpinski Gasket (Three Versions)
+AUTHOR        : [Your Name]
+COURSE        : [Course Name / Number]
+DATE          : [Submission Date]
+
+---------------------------------------------------------------
+SOFTWARE REQUIREMENTS
+---------------------------------------------------------------
+Operating System:
+  - Windows 10 / 11 (Visual Studio 2022 tested)
+  - Linux (GCC 11+) / macOS (Clang 14+) also supported
+
+Required Tools:
+  - CMake 3.16 or newer        https://cmake.org/download/
+  - vcpkg (Microsoft)          https://github.com/microsoft/vcpkg
+  - A C++17-capable compiler   (MSVC 2022, GCC 11, or Clang 14)
+
+vcpkg Packages (installed automatically via manifest):
+  - glfw3   (window & input management)
+  - glad    (OpenGL function loader)
+
+OpenGL:
+  - OpenGL 3.3 Core Profile or higher
+  - Your GPU driver must support OpenGL 3.3
+    (virtually all hardware made after 2010 does)
+
+---------------------------------------------------------------
+BUILD INSTRUCTIONS
+---------------------------------------------------------------
+
+Step 1 – Clone / download the repository
+  git clone https://github.com/<your-username>/SierpinskiGasket.git
+  cd SierpinskiGasket
+
+Step 2 – Bootstrap vcpkg (first time only)
+  Windows:
+    git clone https://github.com/microsoft/vcpkg.git
+    .\vcpkg\bootstrap-vcpkg.bat
+
+  Linux / macOS:
+    git clone https://github.com/microsoft/vcpkg.git
+    ./vcpkg/bootstrap-vcpkg.sh
+
+Step 3 – Configure with CMake (pointing to the vcpkg toolchain)
+  Windows (PowerShell):
+    cmake -B build -S . `
+      -DCMAKE_TOOLCHAIN_FILE="<path-to-vcpkg>/scripts/buildsystems/vcpkg.cmake"
+
+  Linux / macOS:
+    cmake -B build -S . \
+      -DCMAKE_TOOLCHAIN_FILE="<path-to-vcpkg>/scripts/buildsystems/vcpkg.cmake"
+
+  (If you open the project folder in Visual Studio 2022, it will detect
+   CMakePresets.json automatically and configure itself.)
+
+Step 4 – Build
+  cmake --build build --config Release
+
+  Executables will be placed in:
+    build/Release/gasket2D_chaos.exe
+    build/Release/gasket2D_recursive.exe
+    build/Release/gasket3D.exe
+  (Linux/macOS: build/gasket2D_chaos, etc., no extension)
+
+---------------------------------------------------------------
+RUNNING THE PROGRAMS
+---------------------------------------------------------------
+
+From the build/Release directory:
+
+  gasket2D_chaos       – 2D Chaos Game (100 000 random points)
+  gasket2D_recursive   – 2D Filled Triangles, 7 levels of recursion
+  gasket3D             – 3D Rotating Tetrahedron, 4 levels of recursion
+
+Controls (all programs):
+  ESC         – Close the window / exit
+
+Controls (gasket3D only):
+  LEFT  arrow – Rotate left
+  RIGHT arrow – Rotate right
+
+---------------------------------------------------------------
+ADJUSTABLE PARAMETERS (edit source, then rebuild)
+---------------------------------------------------------------
+gasket2D_chaos.cpp
+  NUM_POINTS      (line ~30)  – Number of chaos-game iterations
+                                Default 100000; try 500 to 500000
+
+gasket2D_recursive.cpp
+  RECURSION_DEPTH (line ~30)  – Subdivision levels
+                                Default 7; range 1–9
+
+gasket3D.cpp
+  RECURSION_DEPTH (line ~31)  – Tetrahedron subdivision levels
+                                Default 4; range 1–6
+  ROTATION_SPEED  (line ~32)  – Degrees per frame on key hold
+
+---------------------------------------------------------------
+TROUBLESHOOTING
+---------------------------------------------------------------
+"Cannot find source file: glad.c"
+  → Use the vcpkg glad package (adds glad as a library).
+    Do NOT manually place glad.c in src/; vcpkg manages it.
+
+Black / blank window
+  → Check that your GPU supports OpenGL 3.3.
+    Run: glxinfo | grep "OpenGL version"  (Linux)
+
+CMake cannot find glfw3/glad
+  → Make sure -DCMAKE_TOOLCHAIN_FILE points to the correct
+    vcpkg location and that vcpkg install has completed.
